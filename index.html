@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="祁驿涵的个人数据小馆：睡眠、成绩与 RoboMaster 英雄车训练场。">
+  <title>超认真嬉戏｜祁驿涵的数据小馆</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="回到首页">
+      <span class="brand-mark">Q</span>
+      <span>超认真嬉戏</span>
+    </a>
+    <nav aria-label="页面导航">
+      <a href="#about">关于我</a>
+      <a href="#data">我的数据</a>
+      <a href="#garage">英雄车库</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换夜间模式" title="切换明暗主题">
+      <span class="sun">☀</span><span class="moon">☾</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <img class="hero-photo" src="本人照片.jpg" alt="祁驿涵在 RoboMaster 赛场维护英雄机器人">
+      <div class="photo-shade" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">QIHAN'S DATA DINER · 2026</p>
+        <h1>祁驿涵</h1>
+        <p class="nickname">投入时忘记时间，放松时认真放空。</p>
+        <div class="hero-tags" aria-label="个人标签">
+          <span>智能感知工程</span><span>大三</span><span>英雄车组电控</span>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#about" aria-label="继续浏览"><span></span></a>
+    </section>
+
+    <section class="about section" id="about">
+      <div class="section-heading reveal">
+        <p class="section-no">01 / PROFILE</p>
+        <h2>在感知世界，也在驱动车轮</h2>
+      </div>
+      <div class="about-grid">
+        <article class="intro-copy reveal">
+          <p class="lead">认真起来会忘记时间，放松下来就发呆放空。</p>
+          <p>我是祁驿涵，上海交通大学智能感知工程专业大三学生，也是交龙战队英雄车组电控。夜晚常在学生创新中心 C 楼调车，音乐陪我把一个个问题拆开，直到凌晨一点。</p>
+          <p>我想让英雄拥有灵活跨越地形的能力：用 LQR 控制器稳定姿态，用 VMC 模型把期待的运动变成车轮与关节的响应。</p>
+          <div class="signature" aria-label="昵称：超认真嬉戏">超认真嬉戏 <span>↗</span></div>
+        </article>
+        <div class="identity-board reveal" aria-label="身份参数">
+          <div class="board-corner tl"></div><div class="board-corner tr"></div>
+          <div class="board-corner bl"></div><div class="board-corner br"></div>
+          <p class="board-label">PLAYER PROFILE</p>
+          <dl>
+            <div><dt>NAME</dt><dd>祁驿涵</dd></div>
+            <div><dt>MAJOR</dt><dd>智能感知工程</dd></div>
+            <div><dt>GRADE</dt><dd>大三 / 2023 级</dd></div>
+            <div><dt>ROLE</dt><dd>英雄车组 · 电控</dd></div>
+          </dl>
+          <div class="signal-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <div class="rm-story reveal">
+        <div class="rm-quote">
+          <p class="mini-label">JIAOLONG · CONTROL LOG</p>
+          <blockquote>日拱一卒，功不唐捐。</blockquote>
+          <span>我的座右铭，也是交龙战队的座右铭</span>
+        </div>
+        <ol class="rm-timeline">
+          <li><time>2025.09</time><div><b>加入交龙战队</b><span>第一次走进属于机器人的赛场。</span></div></li>
+          <li><time>2025.11</time><div><b>进入英雄车组</b><span>成为电控，开始研究跨越地形。</span></div></li>
+          <li><time>2026.01—02</time><div><b>寒假集训</b><span>用一个寒假把控制逻辑落到实车。</span></div></li>
+          <li><time>2026.04.01—05</time><div><b>联盟赛 · 省赛</b><span>第一次带着英雄车接受赛场检验。</span></div></li>
+          <li><time>2026.05.12—17</time><div><b>区域赛 · 南部赛区</b><span>继续调试、迭代，也继续向前。</span></div></li>
+          <li class="future"><time>2026.07.29—08.09</time><div><b>全国赛</b><span>待出征：把一次次测试带到更大的赛场。</span></div></li>
+        </ol>
+      </div>
+      <div class="tuning-log reveal">
+        <div class="tuning-title">
+          <p class="mini-label">01:00 AM · C BUILDING</p>
+          <h3>调车日常</h3>
+          <p>从模型到电机，从代码到真实地形。耳机里放着音乐，手边是下一轮测试。</p>
+        </div>
+        <div class="control-stack" aria-label="英雄车组电控工作内容">
+          <span><i>01</i>动力学建模</span>
+          <span><i>02</i>LQR 控制器</span>
+          <span><i>03</i>VMC 解算</span>
+          <span><i>04</i>控制电机</span>
+          <span><i>05</i>IMU + Mahony</span>
+          <span><i>06</i>云台响应</span>
+          <span><i>07</i>编写测试代码</span>
+          <span><i>08</i>测试跳跃与跨越地形</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="data-section section" id="data">
+      <div class="section-heading reveal">
+        <p class="section-no">02 / PERSONAL DATA</p>
+        <h2>这一年的能量曲线</h2>
+        <p>不是标准答案，是我真实生活留下的波形。</p>
+      </div>
+
+      <div class="sleep-layout">
+        <div class="sleep-summary reveal">
+          <p class="mini-label">WATCH LOG</p>
+          <strong>292</strong><span>天穿戴记录</span>
+          <div class="sleep-ring" aria-label="日均睡眠 6 小时 12 分钟">
+            <svg viewBox="0 0 120 120" role="img">
+              <circle class="ring-track" cx="60" cy="60" r="49"></circle>
+              <circle class="ring-value" cx="60" cy="60" r="49"></circle>
+            </svg>
+            <div><b>6<small>h</small>12<small>m</small></b><span>日均睡眠</span></div>
+          </div>
+          <ul class="sleep-stages">
+            <li><i class="deep"></i><span>深睡</span><b>1h 29m</b></li>
+            <li><i class="light"></i><span>浅睡</span><b>4h 05m</b></li>
+            <li><i class="rem"></i><span>快速眼动</span><b>38m</b></li>
+          </ul>
+        </div>
+
+        <div class="chart-panel reveal">
+          <div class="chart-head">
+            <div><p class="mini-label">SLEEP / 2025</p><h3>月均睡眠时长</h3></div>
+            <div class="chart-legend"><i></i>小时 / 天</div>
+          </div>
+          <div class="line-chart" id="sleepChart" aria-label="2025 年每月平均睡眠时长折线图">
+            <div class="y-labels" aria-hidden="true"><span>9h</span><span>8h</span><span>7h</span><span>6h</span></div>
+            <div class="chart-grid" aria-hidden="true"></div>
+            <svg class="chart-svg" id="chartSvg" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="chart-points" id="chartPoints"></div>
+          </div>
+          <div class="chart-note"><span>最低</span> 5月 · 6h16m <span>最佳回血</span> 11月 · 8h40m</div>
+        </div>
+      </div>
+
+      <div class="grades-block reveal">
+        <div class="grades-intro">
+          <p class="mini-label">COURSE LOG</p>
+          <h3>我的能力树</h3>
+          <p>从代码、电路到感知算法，分数不是终点，更像每次升级留下的存档。</p>
+          <div class="grade-badge"><b>27</b><span>项成绩记录达到 90+</span></div>
+        </div>
+        <div class="grade-bars" id="gradeBars" aria-label="部分代表课程成绩">
+          <div class="grade-row" data-score="96"><span>模拟电子技术</span><div><i></i></div><b>96</b></div>
+          <div class="grade-row" data-score="95"><span>大学物理 A（3）</span><div><i></i></div><b>95</b></div>
+          <div class="grade-row" data-score="93"><span>嵌入式系统与接口</span><div><i></i></div><b>93</b></div>
+          <div class="grade-row" data-score="91"><span>人工智能算法实践</span><div><i></i></div><b>91</b></div>
+          <div class="grade-row" data-score="90"><span>现代光学基础</span><div><i></i></div><b>90</b></div>
+          <div class="grade-row" data-score="88"><span>自动控制工程</span><div><i></i></div><b>88</b></div>
+          <div class="grade-row" data-score="87.8"><span>无人驾驶算法开发</span><div><i></i></div><b>87.8</b></div>
+        </div>
+      </div>
+
+      <div class="running-block reveal">
+        <div class="running-copy">
+          <p class="mini-label">RUNNING LOG · PERSONAL BEST</p>
+          <h3>奔跑 · 把坚持换算成配速</h3>
+          <p>每一个 PB，都是一次比昨天再向前一点。</p>
+          <div class="running-keywords"><span>热血</span><span>勇敢</span><span>沉迷</span></div>
+        </div>
+        <div class="pace-track" aria-label="个人跑步最好成绩">
+          <div class="pace-lane short"><i></i><b>800 m</b><strong>03:15</strong><small>4'04" / km</small></div>
+          <div class="pace-lane"><i></i><b>3 km</b><strong>15:27</strong><small>5'09" / km</small></div>
+          <div class="pace-lane"><i></i><b>4 km</b><strong>21:48</strong><small>5'27" / km</small></div>
+          <div class="pace-lane"><i></i><b>5 km</b><strong>28:02</strong><small>5'36" / km</small></div>
+          <div class="pace-lane long"><i></i><b>10 km</b><strong>59:46</strong><small>5'59" / km</small></div>
+        </div>
+      </div>
+
+      <div class="music-block reveal">
+        <div class="music-head">
+          <div>
+            <p class="mini-label">PLAYLIST LOG · CHEN LI</p>
+            <h3>陈粒歌单漫游</h3>
+            <p>我喜欢陈粒未经专业训练打磨出的灵性与创造力。她的旋律不落俗套、独具一格。这是按我的歌单顺序留下的 33 首偏爱。</p>
+          </div>
+          <div class="music-stats">
+            <div><b>33</b><span>首收藏</span></div>
+            <div class="name-track"><b>#13</b><span>超认真嬉戏</span></div>
+          </div>
+        </div>
+        <div class="playlist-layout">
+          <ol class="cassette-shelf" aria-label="推荐曲目">
+            <li class="recommended-track active" data-src="任朝暮.mp3" data-title="任朝暮" tabindex="0"><i>01</i><span>任朝暮</span><small><b>★★★★★</b><em>推荐 · 点击播放</em></small></li>
+            <li class="recommended-track" data-src="果实.mp3" data-title="果实" tabindex="0"><i>02</i><span>果实</span><small><b>★★★☆☆</b><em>推荐 · 点击播放</em></small></li>
+            <li class="recommended-track" data-src="空空.mp3" data-title="空空" tabindex="0"><i>03</i><span>空空</span><small><b>★★★☆☆</b><em>推荐 · 点击播放</em></small></li>
+            <li class="recommended-track" data-src="芳草地.mp3" data-title="芳草地" tabindex="0"><i>04</i><span>芳草地</span><small><b>★★★★☆</b><em>推荐 · 点击播放</em></small></li>
+            <li><i>05</i><span>望穿</span><small>SIDE A</small></li>
+            <li><i>06</i><span>群居生物</span><small>SIDE B</small></li>
+            <li><i>07</i><span>易燃易爆炸</span><small>SIDE B</small></li>
+            <li><i>08</i><span>大梦</span><small>SIDE B</small></li>
+            <li><i>09</i><span>小半</span><small>SIDE B</small></li>
+            <li><i>10</i><span>走马</span><small>SIDE B</small></li>
+          </ol>
+          <div class="record-wrap">
+            <div class="record" aria-hidden="true"><span>陈粒<br>33 TRACKS</span></div>
+            <p>歌单里的同名暗号</p>
+            <strong>“超认真嬉戏”</strong>
+          </div>
+        </div>
+        <div class="audio-player" aria-label="推荐曲目播放器">
+          <button class="audio-toggle" id="audioToggle" type="button" aria-label="播放任朝暮">▶</button>
+          <div class="audio-now">
+            <span>NOW PLAYING</span>
+            <strong id="audioTitle">任朝暮</strong>
+          </div>
+          <span class="audio-time" id="audioCurrent">0:00</span>
+          <input class="audio-progress" id="audioProgress" type="range" min="0" max="100" value="0" step="0.1" aria-label="播放进度">
+          <span class="audio-time" id="audioDuration">0:00</span>
+          <audio id="musicAudio" preload="auto" src="任朝暮.mp3"></audio>
+        </div>
+        <div class="song-wall" aria-label="完整陈粒歌单">
+          <span>11 爱完不完</span><span>12 U。U</span><span class="my-song">13 超认真嬉戏</span><span>14 空舞</span><span>15 光</span><span>16 虚拟</span><span>17 奇妙能力歌</span><span>18 比如世界</span><span>19 星夜</span><span>20 桥豆麻袋</span><span>21 留下</span><span>22 世界正中</span><span>23 独行侠</span><span>24 幻期颐</span><span>25 隐形兽</span><span>26 悠长假期</span><span>27 大裂缝</span><span>28 如也</span><span>29 无所求必满载而归</span><span>30 无烟区</span><span>31 早上好</span><span>32 有雾来</span><span>33 飞白</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="garage section" id="garage">
+      <div class="section-heading reveal">
+        <p class="section-no">03 / EASTER EGG</p>
+        <h2>英雄车训练场</h2>
+        <p>把时机交给直觉，把落点交给电控。</p>
+      </div>
+
+      <div class="game-shell reveal" id="gameShell">
+        <div class="game-topbar">
+          <div class="mission-info"><span>MISSION</span><b id="missionName">飞坡测试</b><small id="missionHint">在坡顶找准时机起跳</small></div>
+          <div class="scoreboard"><span>SYNC</span><b id="scoreValue">--</b></div>
+          <div class="lives" id="lives" aria-label="剩余机会"><i></i><i></i><i></i></div>
+        </div>
+        <div class="arena" id="arena">
+          <div class="arena-lines" aria-hidden="true"></div>
+          <div class="target-zone" id="targetZone" aria-hidden="true"><span>最佳起跳区</span></div>
+          <div class="ramp" aria-hidden="true"></div>
+          <div class="high-ground" id="highGround" aria-hidden="true"></div>
+          <div class="base-target" aria-hidden="true"><span></span><i></i><i></i></div>
+          <div class="enemy-layer" id="enemyLayer" aria-hidden="true"></div>
+          <div class="projectile-layer" id="projectileLayer" aria-hidden="true"></div>
+          <div class="hero-car" id="heroCar" aria-hidden="true">
+            <span class="barrel"></span><span class="body"></span><i class="wheel one"></i><i class="wheel two"></i>
+          </div>
+          <div class="arena-message" id="arenaMessage">SYSTEM READY</div>
+          <div class="control-hint" id="controlHint">空格起跳</div>
+        </div>
+        <div class="timing-track" aria-hidden="true">
+          <span class="sweet-spot" id="sweetSpot"></span><i id="timingCursor"></i>
+        </div>
+        <div class="game-controls">
+          <button class="game-button primary" id="startButton" type="button">发车</button>
+          <button class="game-button jump" id="jumpButton" type="button" disabled>起跳</button>
+          <div class="mission-dots" aria-label="任务进度"><i class="active"></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+
+      <div class="video-log reveal">
+        <p class="mini-label video-log-title">FIELD RECORDS · 通关解锁实战录像</p>
+        <div class="video-grid">
+          <button class="video-card locked" type="button" data-video="飞坡.mp4" data-index="0" disabled>
+            <span class="video-index">01</span><b>飞坡</b><small>LOCKED</small>
+          </button>
+          <button class="video-card locked" type="button" data-video="跳上高地.mp4" data-index="1" disabled>
+            <span class="video-index">02</span><b>跳上高地</b><small>LOCKED</small>
+          </button>
+          <button class="video-card locked" type="button" data-video="打敌人.mp4" data-index="2" disabled>
+            <span class="video-index">03</span><b>小陀螺打敌人</b><small>LOCKED</small>
+          </button>
+          <button class="video-card locked" type="button" data-video="打基地.mp4" data-index="3" disabled>
+            <span class="video-index">04</span><b>打基地</b><small>LOCKED</small>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>祁驿涵的个人数据小馆</p>
+    <span>日拱一卒 · 功不唐捐</span>
+    <a href="#home">BACK TO TOP ↑</a>
+  </footer>
+
+  <dialog class="video-dialog" id="videoDialog">
+    <button class="dialog-close" id="dialogClose" type="button" aria-label="关闭视频">×</button>
+    <p class="mini-label" id="dialogLabel">FIELD RECORD</p>
+    <h3 id="dialogTitle">实战记录</h3>
+    <video id="fieldVideo" controls playsinline></video>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

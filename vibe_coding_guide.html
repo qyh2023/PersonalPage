@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vibe Coding 使用教程</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    code, pre {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+    .step-line::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 32px;
+      bottom: -24px;
+      width: 1px;
+      background: #e5e7eb;
+    }
+    .step-line:last-child::before { display: none; }
+    .fade-in {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    a { transition: color 0.15s ease; }
+    .copy-btn { transition: color 0.15s ease, border-color 0.15s ease; }
+  </style>
+</head>
+<body class="bg-white text-gray-800">
+
+  <!-- Hero -->
+  <div class="border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-6 pt-20 pb-14">
+      <p class="text-xs font-medium tracking-widest text-gray-400 uppercase mb-4">Getting Started</p>
+      <h1 class="text-4xl font-semibold text-gray-900 leading-tight mb-4">Vibe Coding<br>使用教程</h1>
+      <p class="text-gray-500 text-lg max-w-xl">从零开始，用 AI 驱动你的编程工作流。跟着这份指南，五步完成环境搭建，开启你的第一个 vibe coding 项目。本文以 <strong class="font-medium text-gray-700">Claude Code</strong> 为例。</p>
+    </div>
+  </div>
+
+  <!-- V-API 推荐说明 -->
+  <div class="border-b border-gray-100 bg-gray-50/50">
+    <div class="max-w-3xl mx-auto px-6 py-8">
+      <div class="border border-gray-200 rounded-xl p-6 bg-white">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-gray-900 text-white flex items-center justify-center font-semibold text-sm">i</div>
+          <div class="flex-1 min-w-0">
+            <h3 class="text-base font-semibold text-gray-900 mb-2">开始之前:推荐使用 V-API</h3>
+            <p class="text-gray-600 text-sm mb-3 leading-relaxed">
+              本教程推荐使用 <strong class="font-medium text-gray-800">V-API</strong> 作为模型调用服务,<strong class="font-medium text-gray-800">无需 VPN</strong>,在国内可直接访问,价格也较实惠。它同时支持 Claude Code 和 Codex 的完整接入。
+            </p>
+            <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+              开始动手前,建议先打开 V-API 官方文档,里面有 Claude Code 和 Codex 的完整接入说明,本教程的具体步骤也以该文档为准:
+            </p>
+            <a href="https://api-gpt-ge.apifox.cn/" target="_blank" rel="noopener noreferrer"
+               class="group inline-flex items-center gap-2 border border-gray-300 rounded-lg px-4 py-2.5 hover:border-gray-900 hover:bg-gray-900 hover:text-white text-sm font-medium text-gray-800 no-underline">
+              <span>V-API 接入文档</span>
+              <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+            <p class="text-gray-400 text-xs mt-3 break-all">https://api-gpt-ge.apifox.cn/</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Steps overview -->
+  <div class="max-w-3xl mx-auto px-6 py-10 border-b border-gray-100">
+    <div class="grid grid-cols-3 gap-4 sm:grid-cols-6">
+      <div class="text-center">
+        <div class="text-2xl font-light text-gray-300 mb-1">01</div>
+        <div class="text-xs text-gray-500">Node.js</div>
+      </div>
+      <div class="text-center">
+        <div class="text-2xl font-light text-gray-300 mb-1">02</div>
+        <div class="text-xs text-gray-500">Claude Code</div>
+      </div>
+      <div class="text-center">
+        <div class="text-2xl font-light text-gray-300 mb-1">03</div>
+        <div class="text-xs text-gray-500">ApiKey</div>
+      </div>
+      <div class="text-center">
+        <div class="text-2xl font-light text-gray-300 mb-1">04</div>
+        <div class="text-xs text-gray-500">项目配置</div>
+      </div>
+      <div class="text-center">
+        <div class="text-2xl font-light text-gray-300 mb-1">05</div>
+        <div class="text-xs text-gray-500">开启 Claude</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-3xl mx-auto px-6 py-16 space-y-20">
+
+    <!-- Step 1 -->
+    <section class="fade-in">
+      <div class="flex items-baseline gap-4 mb-5">
+        <span class="text-xs font-medium tracking-widest text-gray-300 uppercase">Step 01</span>
+        <h2 class="text-2xl font-semibold text-gray-900">安装 Node.js</h2>
+      </div>
+      <p class="text-gray-600 mb-5">
+        Claude Code 是一个基于 Node.js 的命令行工具，因此你需要先在本机安装 Node.js 运行环境。
+        可以参考下面这篇教程完成安装：
+      </p>
+      <a href="https://blog.csdn.net/Natsuago/article/details/145567734?fromshare=blogdetail&amp;sharetype=blogdetail&amp;sharerId=145567734&amp;sharerefer=PC&amp;sharesource=2401_87558982&amp;sharefrom=from_link"
+         target="_blank" rel="noopener noreferrer"
+         class="group flex items-center gap-3 border border-gray-200 rounded-xl px-5 py-4 hover:border-gray-400 mb-5 no-underline">
+        <div class="flex-1 min-w-0">
+          <div class="text-sm font-medium text-gray-800 mb-0.5">Node.js 安装教程（CSDN）</div>
+          <div class="text-xs text-gray-400 truncate">blog.csdn.net/Natsuago/article/details/145567734</div>
+        </div>
+        <svg class="w-4 h-4 text-gray-300 group-hover:text-gray-500 flex-shrink-0 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+      <blockquote class="border-l-2 border-gray-200 pl-4 text-gray-400 text-sm">
+        安装完成后，在终端运行 <code class="bg-gray-100 px-1 rounded text-gray-600">node -v</code> 确认版本号 &gt;= 18.0.0。
+      </blockquote>
+    </section>
+
+    <!-- Step 2 -->
+    <section class="fade-in">
+      <div class="flex items-baseline gap-4 mb-5">
+        <span class="text-xs font-medium tracking-widest text-gray-300 uppercase">Step 02</span>
+        <h2 class="text-2xl font-semibold text-gray-900">全局安装 Claude Code</h2>
+      </div>
+      <p class="text-gray-600 mb-5">
+        打开终端（macOS 用 Terminal，Windows 用 PowerShell 或 CMD），执行以下命令将 Claude Code 安装到全局环境中：
+      </p>
+      <div class="relative mb-5">
+        <pre class="bg-gray-50 border border-gray-200 rounded-xl text-sm p-5 pr-16 overflow-x-auto leading-relaxed"><code class="text-gray-800"># 全局安装 Claude Code
+npm install -g @anthropic-ai/claude-code
+
+# 验证安装成功
+claude --version</code></pre>
+        <button onclick="copyCode(this)" class="copy-btn absolute top-3 right-3 text-xs text-gray-400 hover:text-gray-700 border border-gray-200 hover:border-gray-300 rounded-lg px-2.5 py-1 bg-white">复制</button>
+      </div>
+      <p class="text-gray-500 text-sm">安装完成后，终端输出版本号即表示成功。</p>
+    </section>
+
+    <!-- Step 3 -->
+    <section class="fade-in">
+      <div class="flex items-baseline gap-4 mb-5">
+        <span class="text-xs font-medium tracking-widest text-gray-300 uppercase">Step 03</span>
+        <h2 class="text-2xl font-semibold text-gray-900">获取 ApiKey</h2>
+      </div>
+      <p class="text-gray-600 mb-5">
+        Claude Code 需要通过 API Key 来调用 Claude 模型。这里推荐使用 <strong class="font-medium text-gray-800">V-API</strong>，价格实惠，支持国内访问。
+      </p>
+      <div class="space-y-3 mb-5">
+        <div class="flex gap-4 items-start">
+          <span class="flex-shrink-0 w-6 h-6 rounded-full bg-gray-100 text-gray-500 text-xs flex items-center justify-center font-medium mt-0.5">1</span>
+          <p class="text-gray-600 text-sm pt-0.5">前往注册页面，支持 163、qq 等邮箱注册：
+            <a href="https://api.gpt.ge/register?aff=qH2n" target="_blank" rel="noopener noreferrer"
+               class="text-gray-700 underline underline-offset-2 hover:text-gray-900 break-all">
+              https://api.gpt.ge/register?aff=qH2n
+            </a>
+          </p>
+        </div>
+        <div class="flex gap-4 items-start">
+          <span class="flex-shrink-0 w-6 h-6 rounded-full bg-gray-100 text-gray-500 text-xs flex items-center justify-center font-medium mt-0.5">2</span>
+          <p class="text-gray-600 text-sm pt-0.5">注册并登录后，进入控制台页面。</p>
+        </div>
+        <div class="flex gap-4 items-start">
+          <span class="flex-shrink-0 w-6 h-6 rounded-full bg-gray-100 text-gray-500 text-xs flex items-center justify-center font-medium mt-0.5">3</span>
+          <p class="text-gray-600 text-sm pt-0.5">点击"充值"，按需自费充值。</p>
+        </div>
+        <div class="flex gap-4 items-start">
+          <span class="flex-shrink-0 w-6 h-6 rounded-full bg-gray-100 text-gray-500 text-xs flex items-center justify-center font-medium mt-0.5">4</span>
+          <p class="text-gray-600 text-sm pt-0.5">点击"令牌管理"，新建令牌时<strong class="font-medium text-gray-700">令牌分组选择 claude_cc</strong>，该分组价格更优惠。复制生成的 apikey 备用。</p>
+        </div>
+      </div>
+      <blockquote class="border-l-2 border-gray-200 pl-4 text-gray-400 text-sm">
+        完成以上步骤，所有前置准备就绪。接下来进入项目配置，马上就能开始你的第一个 vibe coding 了。
+      </blockquote>
+    </section>
+
+    <!-- Step 4 -->
+    <section class="fade-in">
+      <div class="flex items-baseline gap-4 mb-5">
+        <span class="text-xs font-medium tracking-widest text-gray-300 uppercase">Step 04</span>
+        <h2 class="text-2xl font-semibold text-gray-900">项目配置</h2>
+      </div>
+      <p class="text-gray-600 mb-8">需要创建两个配置文件：一个用于跳过登录验证，一个用于配置 API 连接信息。</p>
+
+      <!-- 4.1 -->
+      <div class="mb-10">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="text-xs font-medium text-gray-400 bg-gray-100 rounded px-2 py-0.5">4.1</span>
+          <h3 class="text-base font-semibold text-gray-900">跳过登录验证</h3>
+        </div>
+        <p class="text-gray-600 text-sm mb-4">
+          在你的用户目录下创建 <code class="bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded">.claude.json</code> 文件，
+          写入以下内容。这样 Claude Code 启动时会跳过 Anthropic 官方的登录流程，直接使用你配置的 API Key。
+        </p>
+        <p class="text-gray-500 text-xs mb-3">文件路径：<code class="bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded">C:\Users\你的用户名\.claude.json</code></p>
+        <div class="relative mb-4">
+          <pre class="bg-gray-50 border border-gray-200 rounded-xl text-sm p-5 pr-16 overflow-x-auto"><code class="text-gray-800">{
+  "hasCompletedOnboarding": true
+}</code></pre>
+          <button onclick="copyCode(this)" class="copy-btn absolute top-3 right-3 text-xs text-gray-400 hover:text-gray-700 border border-gray-200 hover:border-gray-300 rounded-lg px-2.5 py-1 bg-white">复制</button>
+        </div>
+      </div>
+
+      <!-- 4.2 -->
+      <div>
+        <div class="flex items-center gap-3 mb-3">
+          <span class="text-xs font-medium text-gray-400 bg-gray-100 rounded px-2 py-0.5">4.2</span>
+          <h3 class="text-base font-semibold text-gray-900">核心 API 配置</h3>
+        </div>
+        <p class="text-gray-600 text-sm mb-4">
+          在你的<strong class="font-medium text-gray-700">项目根目录</strong>下创建 <code class="bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded">.claude/settings.json</code> 文件，
+          填入你的 API Key 和模型配置。每个项目都需要这份配置。
+        </p>
+        <div class="relative mb-4">
+          <pre class="bg-gray-50 border border-gray-200 rounded-xl text-sm p-5 pr-16 overflow-x-auto leading-relaxed"><code class="text-gray-800">{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://api.v3.cm",
+    "ANTHROPIC_AUTH_TOKEN": "sk-你的key",
+    "ANTHROPIC_MODEL": "claude-sonnet-4-6",
+    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-4-5-20251001",
+    "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS": 1
+  }
+}</code></pre>
+          <button onclick="copyCode(this)" class="copy-btn absolute top-3 right-3 text-xs text-gray-400 hover:text-gray-700 border border-gray-200 hover:border-gray-300 rounded-lg px-2.5 py-1 bg-white">复制</button>
+        </div>
+        <div class="bg-gray-50 border border-gray-200 rounded-xl p-5 text-sm text-gray-600 space-y-2">
+          <p><code class="bg-white border border-gray-200 px-1.5 py-0.5 rounded text-xs">ANTHROPIC_AUTH_TOKEN</code> — 替换为你在第 4 步获取的 apikey。</p>
+          <p><code class="bg-white border border-gray-200 px-1.5 py-0.5 rounded text-xs">ANTHROPIC_MODEL</code> — 主模型，用于处理复杂任务。</p>
+          <p><code class="bg-white border border-gray-200 px-1.5 py-0.5 rounded text-xs">ANTHROPIC_SMALL_FAST_MODEL</code> — 轻量模型，用于快速响应的简单任务，成本更低。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 5 -->
+    <section class="fade-in">
+      <div class="flex items-baseline gap-4 mb-5">
+        <span class="text-xs font-medium tracking-widest text-gray-300 uppercase">Step 05</span>
+        <h2 class="text-2xl font-semibold text-gray-900">开启 Claude</h2>
+      </div>
+      <p class="text-gray-600 mb-5">
+        一切就绪。打开终端，<code class="bg-gray-100 text-gray-700 text-sm px-1.5 py-0.5 rounded">cd</code> 进入你的项目目录，然后执行：
+      </p>
+      <div class="relative mb-5">
+        <pre class="bg-gray-50 border border-gray-200 rounded-xl text-sm p-5 pr-16 overflow-x-auto leading-relaxed"><code class="text-gray-800"># 启动 Claude Code
+claude
+
+# 或者使用 npx（无需全局安装）
+npx @anthropic-ai/claude-code</code></pre>
+        <button onclick="copyCode(this)" class="copy-btn absolute top-3 right-3 text-xs text-gray-400 hover:text-gray-700 border border-gray-200 hover:border-gray-300 rounded-lg px-2.5 py-1 bg-white">复制</button>
+      </div>
+      <p class="text-gray-600 mb-5">
+        启动后，你会看到一个交互式终端界面。直接用自然语言告诉 Claude 你想做什么，它会帮你读取代码、修改文件、运行命令。
+      </p>
+      <blockquote class="border-l-2 border-gray-200 pl-4 text-gray-400 text-sm">
+        尝试创建一个 homepage ，输入"帮我创建一个简单的个人主页"，Claude 会自动生成 HTML、CSS 文件并完成基础结构。
+        你已经有了一个基础版的homepage，还想进一步进行优化？直接对Claude下指令，例如：“把页面最上面的大标题字号调小一点”、“正文的行间距再拉开一些，感觉有点挤”，Claude 会读懂你的意图，然后重新生成一份修改后的代码。
+      </blockquote>
+    </section>
+
+    <!-- Codex 提示 -->
+    <section class="fade-in">
+      <div class="border-l-2 border-gray-300 pl-5 py-2">
+        <p class="text-sm text-gray-600 leading-relaxed">
+          <strong class="font-medium text-gray-800">想用 Codex 而不是 Claude Code?</strong>
+          配置流程基本相同,具体接入方式请参考
+          <a href="https://api-gpt-ge.apifox.cn/" target="_blank" rel="noopener noreferrer"
+             class="text-gray-800 underline underline-offset-2 hover:text-gray-900 font-medium">V-API 接入文档</a>
+          中的 Codex 章节。
+        </p>
+      </div>
+    </section>
+
+    <footer class="border-t border-gray-100 pt-10 flex items-center justify-between text-xs text-gray-300">
+      <span>Vibe Coding 使用教程</span>
+      <span>Claude Code · Anthropic</span>
+    </footer>
+
+  </div>
+
+  <script>
+    function copyCode(btn) {
+      const pre = btn.previousElementSibling;
+      const text = pre.querySelector('code').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = '已复制';
+        setTimeout(() => { btn.textContent = '复制'; }, 2000);
+      });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
